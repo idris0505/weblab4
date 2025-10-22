@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Number Guessing Game</title>
+</head>
+<body>
+  <h2>Guess the number (1-100)</h2>
+  <p id="info">10 turns left</p>
+  <input id="guess" type="number" min="1" max="100">
+  <button onclick="play()">Guess!</button>
+  <button onclick="init()">Play Again</button>
+  <pre id="history"></pre>
+
+  <script src="randominteger.js"></script>
+  <script>
+    let target, left, hist;
+    function init() {
+      target = randomInt();   
+      left = 10;
+      hist = [];
+      document.getElementById('info').textContent = `10 turns left`;
+      document.getElementById('history').textContent = '';
+      document.getElementById('guess').value = '';
+    }
+    function play() {
+      if (left <= 0) return;
+      const g = Number(document.getElementById('guess').value);
+      if (!(g >= 1 && g <= 100)) return alert('Enter 1-100');
+      hist.push(g);
+      left--;
+      let msg;
+      if (g === target)       msg = `Correct! Answer was ${target}`;
+      else if (left === 0)    msg = `Game over! Answer was ${target}`;
+      else                    msg = `${g} too ${g > target ? 'high' : 'low'}! ${left} turns left`;
+      document.getElementById('info').textContent = msg;
+      document.getElementById('history').textContent = 'Guessed: ' + hist.join(', ');
+    }
+    init(); // auto-start
+  </script>
+</body>
+</html>
